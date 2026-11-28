@@ -1,4 +1,4 @@
-import { Suspense, use, useEffect } from "react";
+import { Suspense, use } from "react";
 import { NotFound } from "../App.tsx";
 import { docTitle } from "../docs.ts";
 import {
@@ -8,6 +8,7 @@ import {
   exampleSources,
   findExample,
 } from "../examples/index.ts";
+import { exampleHead, useHead } from "../lib/meta.ts";
 import { href } from "../lib/router.ts";
 import { Code } from "../ui/Code.tsx";
 import { Prose } from "../ui/Prose.tsx";
@@ -36,13 +37,13 @@ const Neighbours = ({ example }: { example: Example }) => {
 
 export const ExamplePage = ({ slug }: { slug: string }) => {
   const example = findExample(slug);
+  return example ? <Found example={example} /> : <NotFound />;
+};
 
-  useEffect(() => {
-    if (example) document.title = `${example.title} - xoe-validator`;
-  }, [example]);
-
-  if (!example) return <NotFound />;
+const Found = ({ example }: { example: Example }) => {
+  const { slug } = example;
   const Demo = exampleComponent(slug);
+  useHead(exampleHead(example));
 
   return (
     <article className="example">

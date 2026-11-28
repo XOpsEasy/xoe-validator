@@ -15,8 +15,20 @@ export default function LoginForm() {
 
   return (
     <FormSheet title="Log in" form={form} submitLabel="Log in">
-      <TextField form={form} name="email" label="Email" type="email" />
-      <TextField form={form} name="password" label="Password" type="password" />
+      <TextField
+        form={form}
+        name="email"
+        label="Email"
+        type="email"
+        autoComplete="email"
+      />
+      <TextField
+        form={form}
+        name="password"
+        label="Password"
+        type="password"
+        autoComplete="current-password"
+      />
       <CheckboxField form={form} name="remember" label="Keep me logged in" />
     </FormSheet>
   );

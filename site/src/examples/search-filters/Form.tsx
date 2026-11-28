@@ -20,7 +20,7 @@ export default function SearchFiltersForm() {
       form={form}
       submitLabel="Search"
       call="parseQuery(location.search)"
-      doneText="Valid. The filters on the yellow sheet are ready to use."
+      doneText="Valid. The filters in the result are ready to use."
     >
       <TextField
         form={form}

@@ -14,6 +14,12 @@ export default function ReactHookFormExample() {
   });
   const { errors } = formState;
 
+  // Tells a screen reader that the box is invalid, and reads the message.
+  const invalid = (name: keyof typeof errors) =>
+    errors[name]
+      ? { "aria-invalid": true, "aria-describedby": `${name}-errors` }
+      : {};
+
   const field = (
     name: keyof typeof errors,
     label: string,
@@ -25,7 +31,7 @@ export default function ReactHookFormExample() {
       </label>
       {control}
       {errors[name]?.message && (
-        <ul className="field-errors">
+        <ul className="field-errors" id={`${name}-errors`}>
           <li>{errors[name].message}</li>
         </ul>
       )}
@@ -42,16 +48,26 @@ export default function ReactHookFormExample() {
       >
         <h2 className="sheet-title">Contact us</h2>
         <div className="fields">
-          {field("name", "Name", <input id="name" {...register("name")} />)}
+          {field(
+            "name",
+            "Name",
+            <input id="name" {...register("name")} {...invalid("name")} />,
+          )}
           {field(
             "email",
             "Email",
-            <input id="email" type="email" {...register("email")} />,
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              {...register("email")}
+              {...invalid("email")}
+            />,
           )}
           {field(
             "topic",
             "Topic",
-            <select id="topic" {...register("topic")}>
+            <select id="topic" {...register("topic")} {...invalid("topic")}>
               <option value="">Choose a topic</option>
               {contactSchema.shape.topic.options.map((topic) => (
                 <option key={topic}>{topic}</option>
@@ -61,7 +77,12 @@ export default function ReactHookFormExample() {
           {field(
             "message",
             "Message",
-            <textarea id="message" rows={4} {...register("message")} />,
+            <textarea
+              id="message"
+              rows={4}
+              {...register("message")}
+              {...invalid("message")}
+            />,
           )}
           <div className="field">
             <label className="choice">

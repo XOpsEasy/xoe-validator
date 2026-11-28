@@ -6,9 +6,9 @@ import { content } from "./plugins/content.ts";
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 export default defineConfig({
-  // Relative asset URLs and hash routes: the build works from any folder of
-  // any static host (GitHub Pages, S3, ...), without rewrite rules.
-  base: "./",
+  // Every page is a file at its own path ("/docs/async.html"), so the site
+  // is served from the root of its domain.
+  base: "/",
   plugins: [content({ repoRoot, docsDir: `${repoRoot}docs` }), react()],
   resolve: {
     alias: {

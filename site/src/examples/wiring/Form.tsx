@@ -37,12 +37,15 @@ export default function WiringExample() {
             </label>
             <input
               id="wiring-email"
+              autoComplete="email"
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby="wiring-email-errors"
               value={values.email}
               onChange={(event) =>
                 setValues({ ...values, email: event.target.value })
               }
             />
-            <ul className="field-errors">
+            <ul className="field-errors" id="wiring-email-errors">
               {errors.email?.map((message) => (
                 <li key={message}>{message}</li>
               ))}
@@ -55,12 +58,14 @@ export default function WiringExample() {
             <input
               id="wiring-age"
               inputMode="numeric"
+              aria-invalid={errors.age ? true : undefined}
+              aria-describedby="wiring-age-errors"
               value={values.age}
               onChange={(event) =>
                 setValues({ ...values, age: event.target.value })
               }
             />
-            <ul className="field-errors">
+            <ul className="field-errors" id="wiring-age-errors">
               {errors.age?.map((message) => (
                 <li key={message}>{message}</li>
               ))}

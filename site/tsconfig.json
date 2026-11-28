@@ -17,5 +17,5 @@
     // current code without a build of the package.
     "paths": { "@x-ops-easy/xoe-validator": ["../src/index.ts"] }
   },
-  "include": ["src", "plugins", "vite.config.ts"]
+  "include": ["src", "plugins", "scripts", "vite.config.ts"]
 }

@@ -3,18 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="xoe-validator: type-safe validation for forms and APIs. Documentation and live form examples."
-    />
-    <meta property="og:title" content="xoe-validator" />
-    <meta
-      property="og:description"
-      content="Type-safe validation for forms and APIs. Documentation and live form examples."
-    />
-    <meta property="og:url" content="https://validator.xopseasy.org/" />
     <meta name="theme-color" content="#25287e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // The theme, before the first paint: the choice of the reader
+      // (src/lib/theme.ts stores it), or else the setting of the system.
+      (() => {
+        let stored;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        document.documentElement.dataset.theme =
+          stored === "dark" || stored === "light" ? stored : system;
+      })();
+    </script>
+    <!-- The build replaces the title with the tags of the page:
+         description, canonical URL, Open Graph, structured data. -->
     <title>xoe-validator</title>
   </head>
   <body>
