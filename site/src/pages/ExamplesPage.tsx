@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import { exampleGroups } from "../examples/index.ts";
+import { examplesHead, useHead } from "../lib/meta.ts";
 import { href } from "../lib/router.ts";
 
 export const ExampleIndex = () => (
@@ -21,9 +21,7 @@ export const ExampleIndex = () => (
 );
 
 export const ExamplesPage = () => {
-  useEffect(() => {
-    document.title = "Examples - xoe-validator";
-  }, []);
+  useHead(examplesHead);
 
   return (
     <article className="example">

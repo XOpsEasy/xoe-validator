@@ -39,21 +39,30 @@ export default function SignUpForm() {
         form={form}
         name="username"
         label="Username"
+        autoComplete="username"
         hint='"marko", "ana" and "admin" are taken.'
       />
-      <TextField form={form} name="email" label="Email" type="email" />
+      <TextField
+        form={form}
+        name="email"
+        label="Email"
+        type="email"
+        autoComplete="email"
+      />
       <Row>
         <TextField
           form={form}
           name="password"
           label="Password"
           type="password"
+          autoComplete="new-password"
         />
         <TextField
           form={form}
           name="confirmPassword"
           label="Repeat the password"
           type="password"
+          autoComplete="new-password"
         />
       </Row>
       <Row>
@@ -62,6 +71,7 @@ export default function SignUpForm() {
           name="birthDate"
           label="Date of birth"
           type="date"
+          autoComplete="bday"
         />
         <SelectField
           form={form}

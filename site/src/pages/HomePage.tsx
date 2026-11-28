@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import { exampleComponent } from "../examples/index.ts";
+import { homeHead, useHead } from "../lib/meta.ts";
 import { href } from "../lib/router.ts";
 import { ExampleIndex } from "./ExamplesPage.tsx";
 
@@ -25,30 +25,43 @@ const points = [
 export const HomePage = () => {
   const Playground = exampleComponent("single-value");
 
-  useEffect(() => {
-    document.title = "xoe-validator";
-  }, []);
+  useHead(homeHead);
 
   return (
     <article className="home">
       <header className="hero">
-        <h1>Check a value. Get the output, or a list of what is wrong.</h1>
+        <h1>Type-safe validation for forms and APIs.</h1>
         <p className="lead">
-          xoe-validator is a TypeScript validation library for forms and APIs.
-          Change the value below: the yellow sheet is the parsed output, the
-          pink sheet the issues.
+          Write a schema once and use it in the browser and on the server. Valid
+          data comes back parsed and typed. Invalid data comes back as a list of
+          issues, and nothing throws.
+        </p>
+        <p className="hero-actions">
+          <a className="button" href={href("/docs/getting-started")}>
+            Get started
+          </a>
+          <a className="button-plain" href={href("/examples")}>
+            See the examples
+          </a>
         </p>
       </header>
 
+      <p className="hero-try">
+        Try it: change the value. The result shows the parsed output, or a list
+        of issues.
+      </p>
       <Playground />
 
-      <section className="points">
-        {points.map((point) => (
-          <div key={point.title}>
-            <h2>{point.title}</h2>
-            <p>{point.text}</p>
-          </div>
-        ))}
+      <section className="home-section" aria-labelledby="home-points">
+        <h2 id="home-points">What you get</h2>
+        <dl className="points">
+          {points.map((point) => (
+            <div key={point.title}>
+              <dt>{point.title}</dt>
+              <dd>{point.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="home-section">

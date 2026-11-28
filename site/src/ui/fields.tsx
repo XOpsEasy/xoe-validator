@@ -1,6 +1,6 @@
-// Form fields drawn as the boxes of a printed form: the label sits inside
-// the box, and what the user types is set in the typewriter face.
-import { type ReactNode, useId } from "react";
+// Form fields: the label and the hint sit above the box, the messages under
+// it. What the user types is set in the typewriter face, like the output.
+import { type ReactNode, useId, useState } from "react";
 import type { FieldApi } from "../lib/useForm.ts";
 
 type FieldProps = {
@@ -23,25 +23,42 @@ const describedBy = (id: string, hint: unknown, errors: readonly string[]) =>
     .filter(Boolean)
     .join(" ") || undefined;
 
+const fieldClass = (errors: readonly string[]) =>
+  errors.length > 0 ? "field field-invalid" : "field";
+
+const Optional = () => <span className="field-optional"> (optional)</span>;
+
+const Hint = ({ id, hint }: { id: string; hint?: string }) =>
+  hint ? (
+    <p className="field-hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  ) : null;
+
+type ErrorsProps = { id: string; errors: readonly string[] };
+
+// The colour and the icon are not the only signs: screen readers get "Error:".
+const Errors = ({ id, errors }: ErrorsProps) =>
+  errors.length > 0 ? (
+    <ul className="field-errors" id={`${id}-errors`}>
+      {errors.map((message) => (
+        <li key={message}>
+          <span className="visually-hidden">Error: </span>
+          {message}
+        </li>
+      ))}
+    </ul>
+  ) : null;
+
 const Box = ({ id, label, hint, optional, errors, children }: BoxProps) => (
-  <div className={errors.length > 0 ? "field field-invalid" : "field"}>
+  <div className={fieldClass(errors)}>
     <label className="field-label" htmlFor={id}>
       {label}
-      {optional && <span className="field-optional"> (optional)</span>}
+      {optional && <Optional />}
     </label>
+    <Hint id={id} hint={hint} />
     {children}
-    {hint && (
-      <p className="field-hint" id={`${id}-hint`}>
-        {hint}
-      </p>
-    )}
-    {errors.length > 0 && (
-      <ul className="field-errors" id={`${id}-errors`}>
-        {errors.map((message) => (
-          <li key={message}>{message}</li>
-        ))}
-      </ul>
-    )}
+    <Errors id={id} errors={errors} />
   </div>
 );
 
@@ -59,8 +76,10 @@ type TextFieldProps = FieldProps & {
 
 export const TextField = ({ form, name, rows, ...props }: TextFieldProps) => {
   const id = useId();
+  const [revealed, setRevealed] = useState(false);
   const { label, hint, optional, ...input } = props;
   const errors = form.errors(name);
+  const password = input.type === "password";
   const shared = {
     id,
     value: text(form.get(name)),
@@ -69,22 +88,42 @@ export const TextField = ({ form, name, rows, ...props }: TextFieldProps) => {
     "aria-describedby": describedBy(id, hint, errors),
     placeholder: input.placeholder,
   };
+  const control = rows ? (
+    <textarea
+      {...shared}
+      rows={rows}
+      onChange={(event) => form.set(name, event.target.value)}
+    />
+  ) : (
+    <input
+      {...shared}
+      type={password && revealed ? "text" : (input.type ?? "text")}
+      inputMode={input.inputMode}
+      autoComplete={input.autoComplete ?? "off"}
+      // Never fix the spelling or the capitals of a password that is shown.
+      spellCheck={password ? false : undefined}
+      autoCapitalize={password ? "none" : undefined}
+      onChange={(event) => form.set(name, event.target.value)}
+    />
+  );
   return (
     <Box id={id} label={label} hint={hint} optional={optional} errors={errors}>
-      {rows ? (
-        <textarea
-          {...shared}
-          rows={rows}
-          onChange={(event) => form.set(name, event.target.value)}
-        />
+      {password ? (
+        <div className="field-control">
+          {control}
+          <button
+            type="button"
+            className="field-reveal"
+            aria-pressed={revealed}
+            aria-controls={id}
+            onClick={() => setRevealed(!revealed)}
+          >
+            {revealed ? "Hide" : "Show"}
+            <span className="visually-hidden"> {label.toLowerCase()}</span>
+          </button>
+        </div>
       ) : (
-        <input
-          {...shared}
-          type={input.type ?? "text"}
-          inputMode={input.inputMode}
-          autoComplete={input.autoComplete ?? "off"}
-          onChange={(event) => form.set(name, event.target.value)}
-        />
+        control
       )}
     </Box>
   );
@@ -135,14 +174,18 @@ export const RadioField = ({ form, name, options, ...props }: ChoiceProps) => {
   const id = useId();
   const errors = form.errors(name);
   return (
-    <div
-      className={errors.length > 0 ? "field field-invalid" : "field"}
+    <fieldset
+      className={fieldClass(errors)}
       role="radiogroup"
       aria-labelledby={`${id}-label`}
+      aria-invalid={errors.length > 0 || undefined}
+      aria-describedby={describedBy(id, props.hint, errors)}
     >
-      <span className="field-label" id={`${id}-label`}>
+      <legend className="field-label" id={`${id}-label`}>
         {props.label}
-      </span>
+        {props.optional && <Optional />}
+      </legend>
+      <Hint id={id} hint={props.hint} />
       <div className="choices">
         {options.map(optionOf).map((option) => (
           <label key={option.value} className="choice">
@@ -157,14 +200,8 @@ export const RadioField = ({ form, name, options, ...props }: ChoiceProps) => {
           </label>
         ))}
       </div>
-      {errors.length > 0 && (
-        <ul className="field-errors">
-          {errors.map((message) => (
-            <li key={message}>{message}</li>
-          ))}
-        </ul>
-      )}
-    </div>
+      <Errors id={id} errors={errors} />
+    </fieldset>
   );
 };
 
@@ -172,7 +209,7 @@ export const CheckboxField = ({ form, name, label, hint }: FieldProps) => {
   const id = useId();
   const errors = form.errors(name);
   return (
-    <div className={errors.length > 0 ? "field field-invalid" : "field"}>
+    <div className={fieldClass(errors)}>
       <label className="choice" htmlFor={id}>
         <input
           id={id}
@@ -187,18 +224,8 @@ export const CheckboxField = ({ form, name, label, hint }: FieldProps) => {
         />
         {label}
       </label>
-      {hint && (
-        <p className="field-hint" id={`${id}-hint`}>
-          {hint}
-        </p>
-      )}
-      {errors.length > 0 && (
-        <ul className="field-errors" id={`${id}-errors`}>
-          {errors.map((message) => (
-            <li key={message}>{message}</li>
-          ))}
-        </ul>
-      )}
+      <Hint id={id} hint={hint} />
+      <Errors id={id} errors={errors} />
     </div>
   );
 };

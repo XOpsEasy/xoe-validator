@@ -1,14 +1,15 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import logo from "/logo.svg";
 import { docGroups } from "./docs.ts";
 import { exampleGroups } from "./examples/index.ts";
-import { href, useRoute } from "./lib/router.ts";
+import { copyOnClick } from "./lib/copy.ts";
+import { missingHead, REPOSITORY, useHead } from "./lib/meta.ts";
+import { followLinks, href, useRoute } from "./lib/router.ts";
+import { setTheme, useTheme } from "./lib/theme.ts";
 import { DocPage } from "./pages/DocPage.tsx";
 import { ExamplePage } from "./pages/ExamplePage.tsx";
 import { ExamplesPage } from "./pages/ExamplesPage.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
-
-const REPOSITORY = "https://github.com/XOpsEasy/xoe-validator";
 
 type NavLinkProps = { to: string; current: string; children: string };
 
@@ -67,6 +68,20 @@ const Navigation = ({ current }: { current: string }) => (
   </nav>
 );
 
+const ThemeToggle = () => {
+  const dark = useTheme() === "dark";
+  return (
+    <button
+      type="button"
+      className="button-plain theme-toggle"
+      aria-pressed={dark}
+      onClick={() => setTheme(dark ? "light" : "dark")}
+    >
+      Dark theme
+    </button>
+  );
+};
+
 const Page = ({ path, anchor }: { path: string; anchor?: string }) => {
   const [, section, slug] = path.split("/");
   if (path === "/") return <HomePage />;
@@ -78,28 +93,44 @@ const Page = ({ path, anchor }: { path: string; anchor?: string }) => {
   return <NotFound />;
 };
 
-export const NotFound = () => (
-  <article className="prose">
-    <h1>This page doesn't exist</h1>
-    <p>
-      The link may be old. The <a href={href("/")}>overview</a> lists the
-      examples and the documentation.
-    </p>
-  </article>
-);
+export const NotFound = () => {
+  useHead(missingHead);
+  return (
+    <article className="prose">
+      <h1>This page doesn't exist</h1>
+      <p>
+        The link may be old. The <a href={href("/")}>overview</a> lists the
+        examples and the documentation.
+      </p>
+    </article>
+  );
+};
 
 export const App = () => {
   const route = useRoute();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const main = useRef<HTMLElement>(null);
+  const shown = useRef(route.path);
 
-  // A new page starts at the top; DocPage scrolls to its anchor itself.
+  useEffect(followLinks, []);
+  useEffect(() => copyOnClick(setAnnouncement), []);
+
+  // A new page starts at the top, with the focus on its content, as after a
+  // reload. DocPage scrolls to its anchor itself.
   useEffect(() => {
+    if (shown.current === route.path) return;
+    shown.current = route.path;
     setMenuOpen(false);
     if (!route.anchor) window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
   }, [route.path, route.anchor]);
 
   return (
     <div className="layout">
+      <a className="skip-link" href="#main">
+        Skip to the content
+      </a>
       <header className="sidebar">
         <div className="brand">
           <a href={href("/")} className="brand-name">
@@ -118,18 +149,22 @@ export const App = () => {
         </div>
         <div id="site-menu" className={menuOpen ? "menu menu-open" : "menu"}>
           <Navigation current={route.path} />
-          <p className="nav-foot">
+          <div className="nav-foot">
             <a href={REPOSITORY} rel="noreferrer">
               Source on GitHub
             </a>
-          </p>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
-      <main className="main">
+      <main id="main" className="main" ref={main} tabIndex={-1}>
         <Suspense fallback={<p className="loading">Loading the page</p>}>
           <Page path={route.path} anchor={route.anchor} />
         </Suspense>
       </main>
+      <p className="visually-hidden" role="status">
+        {announcement}
+      </p>
     </div>
   );
 };

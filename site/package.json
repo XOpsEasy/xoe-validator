@@ -5,7 +5,7 @@
   "description": "The xoe-validator website: documentation and live form examples.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "verify": "npm run typecheck && npm run build"

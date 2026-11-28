@@ -2,7 +2,7 @@
 // site ships no highlighter and no Markdown parser:
 //
 //   import source from "./schema.ts?code";   // { name, html }
-//   import page from "../../docs/async.md?doc"; // { title, html, headings }
+//   import page from "../../docs/async.md?doc"; // { title, description, html, headings }
 import { readFile } from "node:fs/promises";
 import { basename, dirname, extname, relative, resolve } from "node:path";
 import { Marked, type Tokens } from "marked";
@@ -29,6 +29,31 @@ const isLanguage = (value: string): value is Language =>
 const languageOf = (name: string): Language | undefined => {
   const lang = name === "bash" ? "sh" : name;
   return isLanguage(lang) ? lang : undefined;
+};
+
+// App.tsx copies the code next to a [data-copy] button.
+const COPY_BUTTON =
+  '<button type="button" class="copy" data-copy><span>Copy</span></button>';
+
+const DESCRIPTION_LENGTH = 160;
+
+const plainText = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** The first paragraph of a page as plain text, cut at a word. */
+const summaryOf = (html: string) => {
+  const text = plainText(/<p>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "");
+  if (text.length <= DESCRIPTION_LENGTH) return text;
+  const cut = text.slice(0, DESCRIPTION_LENGTH);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}...`;
 };
 
 /** GitHub-style heading ids, so the links between the docs keep working. */
@@ -71,10 +96,10 @@ export const content = ({ repoRoot, docsDir }: Options): Plugin => {
     const target = path ? resolve(dirname(file), path) : file;
     const inRepo = relative(repoRoot, target);
     const suffix = anchor ? `#${anchor}` : "";
-    if (inRepo === "README.md") return `#/docs/getting-started${suffix}`;
+    if (inRepo === "README.md") return `/docs/getting-started${suffix}`;
     if (dirname(target) === docsDir && extname(target) === ".md") {
       const slug = basename(target, ".md");
-      return slug === "README" ? "#/docs" : `#/docs/${slug}${suffix}`;
+      return slug === "README" ? "/docs" : `/docs/${slug}${suffix}`;
     }
     const kind = extname(target) ? "blob" : "tree";
     return `${REPOSITORY}/${kind}/main/${inRepo}`;
@@ -97,7 +122,7 @@ export const content = ({ repoRoot, docsDir }: Options): Plugin => {
       },
       renderer: {
         code(token) {
-          return blocks.get(token) ?? "";
+          return `<div class="code-block">${blocks.get(token) ?? ""}${COPY_BUTTON}</div>`;
         },
         heading({ tokens, depth, text }) {
           const plain = text.replace(/`/g, "");
@@ -117,7 +142,7 @@ export const content = ({ repoRoot, docsDir }: Options): Plugin => {
     const html = (await marked.parse(await readFile(file, "utf8")))
       .replace(/<table>/g, '<div class="table-wrap"><table>')
       .replace(/<\/table>/g, "</table></div>");
-    return { title, html, headings };
+    return { title, description: summaryOf(html), html, headings };
   };
 
   const renderCode = async (file: string) => {

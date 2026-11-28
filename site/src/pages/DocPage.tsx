@@ -1,7 +1,7 @@
 import { use, useEffect } from "react";
 import { NotFound } from "../App.tsx";
 import { loadDoc } from "../docs.ts";
-import { href } from "../lib/router.ts";
+import { docHead, useHead } from "../lib/meta.ts";
 
 type Props = { slug: string; anchor?: string };
 
@@ -19,8 +19,8 @@ type LoadedProps = Props & { promise: NonNullable<ReturnType<typeof loadDoc>> };
 const Loaded = ({ slug, anchor, promise }: LoadedProps) => {
   const page = use(promise);
 
+  useHead(docHead(slug, page));
   useEffect(() => {
-    document.title = `${page.title} - xoe-validator`;
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }, [page, anchor]);
 
@@ -37,9 +37,7 @@ const Loaded = ({ slug, anchor, promise }: LoadedProps) => {
           <ul>
             {page.headings.map((heading) => (
               <li key={heading.id}>
-                <a href={`${href(`/docs/${slug}`)}#${heading.id}`}>
-                  {heading.text}
-                </a>
+                <a href={`#${heading.id}`}>{heading.text}</a>
               </li>
             ))}
           </ul>

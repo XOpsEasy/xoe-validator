@@ -27,18 +27,25 @@ const steps: Record<
     title: "About you",
     Fields: ({ form }) => (
       <>
-        <TextField form={form} name="personal.firstName" label="First name" />
+        <TextField
+          form={form}
+          name="personal.firstName"
+          label="First name"
+          autoComplete="given-name"
+        />
         <TextField
           form={form}
           name="personal.email"
           label="Email"
           type="email"
+          autoComplete="email"
         />
         <TextField
           form={form}
           name="personal.birthDate"
           label="Date of birth"
           type="date"
+          autoComplete="bday"
         />
       </>
     ),
@@ -152,7 +159,7 @@ export default function WizardForm() {
           : `stepSchema("${key}").validate(values)`
       }
       done={sent}
-      doneText="Sent. The yellow sheet shows the whole application."
+      doneText="Sent. The result shows the whole application."
       actions={
         sent ? (
           <button type="button" className="button" onClick={restart}>
