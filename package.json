@@ -5,6 +5,8 @@
   "type": "module",
   "main": "dist/xoe-validator.cjs",
   "module": "dist/xoe-validator.es.js",
+  "unpkg": "dist/xoe-validator.umd.js",
+  "jsdelivr": "dist/xoe-validator.umd.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {

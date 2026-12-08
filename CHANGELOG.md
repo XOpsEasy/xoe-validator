@@ -6,6 +6,13 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The package URL without a file path on unpkg and jsDelivr
+  (`https://cdn.jsdelivr.net/npm/@x-ops-easy/xoe-validator`) serves the UMD
+  build, which a `<script>` tag can load (global `XOEValidator`), instead of
+  the CommonJS build, which doesn't run in browsers.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added
