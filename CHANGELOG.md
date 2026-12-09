@@ -6,6 +6,11 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Docs: [Using a CDN](docs/cdn.md), loading the library with a `<script>` tag,
+  as an ES module or the UMD build.
+
 ### Changed
 
 - The package URL without a file path on unpkg and jsDelivr

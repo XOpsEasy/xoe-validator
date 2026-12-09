@@ -73,7 +73,7 @@ Each issue is an object:
 ```
 
 so it can be translated (`localizeIssues(issues, srMessages)`), sent from an API
-or mapped to form fields. See [Issues and errors](https://validator.xopseasy.org/#/docs/errors).
+or mapped to form fields. See [Issues and errors](https://validator.xopseasy.org/docs/errors).
 
 Import types with `type` (`type Infer`, `type XOEIssue`, ...): projects with
 `verbatimModuleSyntax`, such as the Vite templates, require it.
@@ -95,24 +95,24 @@ repository measures it).
 
 ## Documentation
 
-- [Migrating from Zod](https://validator.xopseasy.org/#/docs/migrating-from-zod)
-- [Validators and rules](https://validator.xopseasy.org/#/docs/validators)
-- [Validating single values](https://validator.xopseasy.org/#/docs/single-values)
-- [Objects](https://validator.xopseasy.org/#/docs/objects)
-- [Unions, records and recursion](https://validator.xopseasy.org/#/docs/unions-and-records)
-- [Common methods](https://validator.xopseasy.org/#/docs/methods)
-- [Input and output](https://validator.xopseasy.org/#/docs/input-and-output)
-- [Composing validators](https://validator.xopseasy.org/#/docs/composing)
-- [Async validation](https://validator.xopseasy.org/#/docs/async)
-- [Multi-step forms](https://validator.xopseasy.org/#/docs/multi-step-forms)
-- [Issues and errors](https://validator.xopseasy.org/#/docs/errors)
-- [Working with results](https://validator.xopseasy.org/#/docs/results)
-- [Translations](https://validator.xopseasy.org/#/docs/translations)
-- [Country rules](https://validator.xopseasy.org/#/docs/country-rules)
-- [Custom rules and types](https://validator.xopseasy.org/#/docs/custom-rules)
-- [Validating with JSON Schema](https://validator.xopseasy.org/#/docs/json-schema)
-- [From xoe to JSON Schema](https://validator.xopseasy.org/#/docs/to-json-schema)
-- [Standard Schema](https://validator.xopseasy.org/#/docs/standard-schema)
+- [Migrating from Zod](https://validator.xopseasy.org/docs/migrating-from-zod)
+- [Validators and rules](https://validator.xopseasy.org/docs/validators)
+- [Validating single values](https://validator.xopseasy.org/docs/single-values)
+- [Objects](https://validator.xopseasy.org/docs/objects)
+- [Unions, records and recursion](https://validator.xopseasy.org/docs/unions-and-records)
+- [Common methods](https://validator.xopseasy.org/docs/methods)
+- [Input and output](https://validator.xopseasy.org/docs/input-and-output)
+- [Composing validators](https://validator.xopseasy.org/docs/composing)
+- [Async validation](https://validator.xopseasy.org/docs/async)
+- [Multi-step forms](https://validator.xopseasy.org/docs/multi-step-forms)
+- [Issues and errors](https://validator.xopseasy.org/docs/errors)
+- [Working with results](https://validator.xopseasy.org/docs/results)
+- [Translations](https://validator.xopseasy.org/docs/translations)
+- [Country rules](https://validator.xopseasy.org/docs/country-rules)
+- [Custom rules and types](https://validator.xopseasy.org/docs/custom-rules)
+- [Validating with JSON Schema](https://validator.xopseasy.org/docs/json-schema)
+- [From xoe to JSON Schema](https://validator.xopseasy.org/docs/to-json-schema)
+- [Standard Schema](https://validator.xopseasy.org/docs/standard-schema)
 
 ## Examples
 

@@ -89,7 +89,7 @@ export const content = ({ repoRoot, docsDir }: Options): Plugin => {
   const linkTarget = (href: string, file: string): string => {
     // README.md links to the published site, so it works on npm and GitHub;
     // on the site itself those links stay routes of the current build.
-    if (href.startsWith(SITE)) return href.slice(SITE.length) || "#/";
+    if (href.startsWith(SITE)) return `/${href.slice(SITE.length)}`;
     if (/^[a-z]+:/i.test(href)) return href;
     const [path, anchor] = href.split("#");
     // "#section" alone is a link into the page itself.

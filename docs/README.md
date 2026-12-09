@@ -1,7 +1,8 @@
 # Documentation
 
 Start with the [README](../README.md) for installation and a first example.
-Coming from Zod? See [Migrating from Zod](migrating-from-zod.md). See
+Coming from Zod? See [Migrating from Zod](migrating-from-zod.md). Without a
+bundler? See [Using a CDN](cdn.md). See
 [examples/fullstack](../examples/fullstack) for a frontend and a backend sharing
 their schemas.
 
