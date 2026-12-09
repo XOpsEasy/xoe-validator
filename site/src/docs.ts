@@ -14,6 +14,7 @@ export const docGroups: { title: string; pages: DocLink[] }[] = [
     pages: [
       { slug: "getting-started", title: "Getting started" },
       { slug: "migrating-from-zod", title: "Migrating from Zod" },
+      { slug: "cdn", title: "Using a CDN" },
     ],
   },
   {
